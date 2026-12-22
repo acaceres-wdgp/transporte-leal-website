@@ -1,11 +1,16 @@
 ---
 import { Picture } from 'astro:assets';
-// TODO: reemplazar por una foto propia de cada servicio (hoy se repiten 3 fotos).
 import containers from '../assets/img/containers-stack.jpg';
 import port from '../assets/img/port-aerial.jpg';
 import trucks from '../assets/img/trucks-freeway.jpg';
+import gruas from '../assets/img/servicio-gruas.jpg';
+import montacargas from '../assets/img/servicio-montacargas.jpg';
+import alquilerContenedores from '../assets/img/servicio-alquiler-contenedores.jpg';
+import alquilerEspacio from '../assets/img/servicio-alquiler-espacio.jpg';
+import taller from '../assets/img/servicio-taller.jpg';
+import mantenimiento from '../assets/img/servicio-mantenimiento.jpg';
 
-/** Servicios de Transporte Leal. */
+/** Servicios de Transporte Leal. `position` ajusta el encuadre de la foto si hace falta. */
 const services = [
   {
     title: 'Transporte de contenedores',
@@ -25,32 +30,33 @@ const services = [
   {
     title: 'Grúas en general',
     text: 'Izaje y movimiento de carga pesada.',
-    img: port,
+    img: gruas,
+    position: 'object-[center_78%]',
   },
   {
     title: 'Montacargas',
     text: 'Carga y descarga en patio, almacén o muelle.',
-    img: containers,
+    img: montacargas,
   },
   {
     title: 'Alquiler de contenedores',
     text: 'Contenedores disponibles para almacenaje o traslado.',
-    img: trucks,
+    img: alquilerContenedores,
   },
   {
     title: 'Alquiler de espacio',
     text: 'Patio para guardar contenedores, equipos o carga.',
-    img: trucks,
+    img: alquilerEspacio,
   },
   {
     title: 'Servicios de taller',
     text: 'Reparación de camiones, chasis y equipos.',
-    img: port,
+    img: taller,
   },
   {
     title: 'Mantenimiento de camiones',
     text: 'Mantenimiento preventivo para que su flota siga en ruta.',
-    img: containers,
+    img: mantenimiento,
   },
 ];
 ---
@@ -72,7 +78,7 @@ const services = [
               widths={[400, 640, 960, 1280]}
               sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
               formats={['avif', 'webp']}
-              class="size-full object-cover"
+              class:list={['size-full object-cover', s.position]}
             />
           </div>
           <div class="flex flex-col gap-2.5 px-4 pb-5">
