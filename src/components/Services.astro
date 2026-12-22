@@ -1,52 +1,56 @@
 ---
-/**
- * Servicios de Transporte Leal. Cada ícono es un SVG de línea (24 × 24).
- */
+import { Picture } from 'astro:assets';
+// TODO: reemplazar por una foto propia de cada servicio (hoy se repiten 3 fotos).
+import containers from '../assets/img/containers-stack.jpg';
+import port from '../assets/img/port-aerial.jpg';
+import trucks from '../assets/img/trucks-freeway.jpg';
+
+/** Servicios de Transporte Leal. */
 const services = [
   {
     title: 'Transporte de contenedores',
     text: "Contenedores de 20' y 40', del muelle a su destino.",
-    icon: '<rect x="2" y="6" width="20" height="12" rx="1.5"/><path d="M6 9v6M10 9v6M14 9v6M18 9v6"/>',
+    img: containers,
   },
   {
     title: 'Transporte en cola',
     text: 'Camión con cola para cargas largas y de gran volumen.',
-    icon: '<path d="M2 15V8h11v7"/><path d="M13 10h4l3 3v2h-7"/><circle cx="6" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/><path d="M2 15h2.2M7.8 15h7.4"/>',
+    img: trucks,
   },
   {
     title: 'Transporte de carga suelta',
     text: 'Paletizada o suelta, desde bodegas portuarias.',
-    icon: '<rect x="3" y="12" width="8" height="8" rx="1"/><rect x="13" y="12" width="8" height="8" rx="1"/><rect x="8" y="4" width="8" height="8" rx="1"/>',
+    img: port,
   },
   {
     title: 'Grúas en general',
     text: 'Izaje y movimiento de carga pesada.',
-    icon: '<path d="M5 21V4h2v17"/><path d="M3 21h8"/><path d="M7 4h13l-3 3"/><path d="M17 4v7"/><path d="M15.5 11h3v2.5a1.5 1.5 0 0 1-3 0"/><path d="M7 8l4-4M7 12l6-8"/>',
+    img: port,
   },
   {
     title: 'Montacargas',
     text: 'Carga y descarga en patio, almacén o muelle.',
-    icon: '<path d="M3 17V9h6l3 5v3"/><path d="M15 4v15h6"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="11" cy="18" r="1.8"/><path d="M12 14h3"/>',
+    img: containers,
   },
   {
     title: 'Alquiler de contenedores',
     text: 'Contenedores disponibles para almacenaje o traslado.',
-    icon: '<rect x="2" y="7" width="15" height="11" rx="1.5"/><path d="M6 10v5M10 10v5"/><circle cx="19" cy="6" r="2.5"/><path d="M19 8.5V13M19 11h2"/>',
+    img: trucks,
   },
   {
     title: 'Alquiler de espacio',
     text: 'Patio para guardar contenedores, equipos o carga.',
-    icon: '<path d="M3 10 12 4l9 6v10H3z"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/>',
+    img: trucks,
   },
   {
     title: 'Servicios de taller',
     text: 'Reparación de camiones, chasis y equipos.',
-    icon: '<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9l-8.9 8.9a2.1 2.1 0 0 1-3-3l8.9-8.9a4 4 0 0 0-1.9-1.9z"/><path d="M14.5 5.5 17 3l4 4-2.5 2.5"/>',
+    img: port,
   },
   {
     title: 'Mantenimiento de camiones',
     text: 'Mantenimiento preventivo para que su flota siga en ruta.',
-    icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/><circle cx="12" cy="12" r="6.5"/>',
+    img: containers,
   },
 ];
 ---
@@ -54,24 +58,26 @@ const services = [
 <section id="servicios" aria-labelledby="intro-title">
   <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {
-      services.map((s) => (
-        <li class="flex flex-row items-start gap-4 rounded-card bg-mist p-5 sm:flex-col sm:gap-5 sm:p-6 lg:p-7">
-          <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-navy sm:size-14" aria-hidden="true">
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              set:html={s.icon}
+      services.map((s, i) => (
+        <li
+          class:list={[
+            'flex flex-col gap-5 rounded-card bg-mist p-3',
+            i === services.length - 1 && services.length % 2 === 1 && 'sm:col-span-2 lg:col-span-1',
+          ]}
+        >
+          <div class="h-44 overflow-hidden rounded-media sm:h-60">
+            <Picture
+              src={s.img}
+              alt=""
+              widths={[400, 640, 960, 1280]}
+              sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
+              formats={['avif', 'webp']}
+              class="size-full object-cover"
             />
-          </span>
-          <div class="flex flex-col gap-1.5 sm:gap-2.5">
-            <h3 class="text-lg leading-tight font-semibold tracking-title sm:text-[22px]">{s.title}</h3>
-            <p class="text-[15px] leading-normal text-ink-muted sm:text-base">{s.text}</p>
+          </div>
+          <div class="flex flex-col gap-2.5 px-4 pb-5">
+            <h3 class="text-[22px] leading-tight font-semibold tracking-title lg:text-2xl">{s.title}</h3>
+            <p class="text-base leading-normal text-ink-muted">{s.text}</p>
           </div>
         </li>
       ))
