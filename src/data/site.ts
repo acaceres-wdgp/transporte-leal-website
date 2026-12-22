@@ -48,5 +48,5 @@ export const site = {
   noindex: true,
 } as const;
 
-export const cargoOptions = ["Contenedor 20'", "Contenedor 40'", 'Carga general'] as const;
+export const cargoOptions = ['Contenedores', 'Carga Suelta', 'Servicio de Grúa', 'Otros…'] as const;
 export const jobOptions = ['Chofer', 'Ayudante', 'Operaciones'] as const;

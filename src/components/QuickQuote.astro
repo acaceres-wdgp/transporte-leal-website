@@ -33,7 +33,7 @@ const cellCls = 'flex flex-col gap-1 py-3 md:py-0 lg:px-3';
     <span class={labelCls}>Carga</span>
     <span class="relative flex items-center">
       <select class:list={[inputCls, 'cursor-pointer appearance-none pr-7']} name="carga">
-        {cargoOptions.map((o) => <option value={o} selected={o === "Contenedor 40'"}>{o}</option>)}
+        {cargoOptions.map((o) => <option value={o}>{o}</option>)}
       </select>
       <svg class="pointer-events-none absolute right-1" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
         <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
